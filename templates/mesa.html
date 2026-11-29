@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% set titulo = "Mesa " ~ mesa.numero %}
+{% set volver = "/mesas" %}
+
+{% block content %}
+{% for c in mesa.comensales %}
+<section class="ticket" aria-labelledby="comensal-{{ c.id }}">
+  <header class="ticket__cab">
+    <h2 id="comensal-{{ c.id }}">Comensal {{ loop.index }}</h2>
+    <span class="monto monto--grande">{{ c.subtotal|mxn }}</span>
+  </header>
+  <ul class="renglones">
+    {% for r in c.conceptos %}
+    <li class="renglon">
+      <span class="renglon__nombre">{{ r.nombre }}{% if r.cantidad > 1 %} ×{{ r.cantidad }}{% endif %}</span>
+      <span class="renglon__guia" aria-hidden="true"></span>
+      <span class="monto">{{ r.importe|mxn }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <button class="btn btn--agregar btn--chico" type="button" data-agregar="{{ c.id }}">+ Platillo o bebida</button>
+</section>
+{% endfor %}
+
+<form class="btn-form" method="post" action="/mesa/{{ mesa.id }}/comensales">
+  <button class="btn btn--agregar" type="submit">+ Agregar comensal</button>
+</form>
+
+<dialog class="hoja" id="hoja-menu" aria-labelledby="hoja-titulo">
+  <form class="hoja__form" method="post" action="/mesa/{{ mesa.id }}/conceptos">
+    <input type="hidden" name="comensal_id" value="">
+    <div class="hoja__cab">
+      <h2 id="hoja-titulo">Agregar al pedido</h2>
+      <button class="btn btn--secundario btn--chico hoja__cerrar" type="button" data-cerrar>Cerrar</button>
+    </div>
+    <ul class="hoja__lista">
+      {% for p in menu %}
+      <li>
+        <button class="opcion" type="submit" name="item_id" value="{{ p.id }}">
+          <span class="opcion__nombre">{{ p.nombre }}</span>
+          <span class="monto">{{ p.precio|mxn }}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block actions %}
+<div class="actions actions--apilado">
+  <p class="total">
+    <span class="total__etq">Total</span>
+    <span class="total__monto">{{ mesa.total|mxn }}</span>
+  </p>
+  <a class="btn btn--primario" href="/mesa/{{ mesa.id }}/qr"
+     {% if not mesa.total %}aria-disabled="true"{% endif %}>Generar QR de la cuenta</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (() => {
+    const hoja = document.getElementById('hoja-menu');
+    const campo = hoja.querySelector('[name="comensal_id"]');
+    document.querySelectorAll('[data-agregar]').forEach((b) =>
+      b.addEventListener('click', () => { campo.value = b.dataset.agregar; hoja.showModal(); }));
+    hoja.querySelector('[data-cerrar]').addEventListener('click', () => hoja.close());
+    hoja.addEventListener('click', (e) => { if (e.target === hoja) hoja.close(); });
+  })();
+</script>
+{% endblock %}

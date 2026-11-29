@@ -1,0 +1,64 @@
+<div class="stack">
+  <section class="progreso">
+    <p class="progreso__texto" role="status">
+      {% if cuenta.faltante > 0 %}
+      <span><span>Faltan</span> <strong class="progreso__faltan monto">{{ cuenta.faltante|mxn }}</strong></span>
+      <span class="monto">de {{ cuenta.total|mxn }}</span>
+      {% else %}
+      <strong class="progreso__ok">Todo cubierto</strong>
+      <span class="monto">{{ cuenta.total|mxn }}</span>
+      {% endif %}
+    </p>
+    <progress max="{{ cuenta.total }}" value="{{ cuenta.cubierto }}" aria-label="Avance de pagos"></progress>
+  </section>
+
+  <ul class="lista">
+    {% for p in pagos %}
+    <li>
+      <article class="pago">
+        <h2 class="pago__titulo" title="{{ p.conceptos }}">{{ p.conceptos }}</h2>
+        <p class="pago__meta">
+          <span class="monto">{{ p.importe|mxn }}</span>
+          <span>{{ p.detalle }}</span>
+        </p>
+        <span class="pill pill--{{ p.estado }}">{{ p.etiqueta }}</span>
+        {% if p.estado == "pendiente" %}
+        <div class="pago__acciones">
+          <form class="btn-form" method="post" action="/mesa/{{ mesa.id }}/pagos/{{ p.id }}/reenviar">
+            <button class="btn btn--secundario btn--chico" type="submit">Reenviar</button>
+          </form>
+          <form class="btn-form" method="post" action="/mesa/{{ mesa.id }}/pagos/{{ p.id }}/efectivo">
+            <button class="btn btn--secundario btn--chico" type="submit">Pagó en efectivo</button>
+          </form>
+        </div>
+        {% endif %}
+      </article>
+    </li>
+    {% else %}
+    <li class="vacio">Todavía nadie elige qué pagar. Muestra el QR a la mesa.</li>
+    {% endfor %}
+  </ul>
+
+  <section class="actividad" aria-label="Pagos recibidos">
+    <h2 class="actividad__titulo">Pagos recibidos</h2>
+    {% if actividad %}
+    <ul class="actividad__lista">
+      {% for a in actividad %}
+      <li class="actividad__item"><span class="actividad__hora">{{ a.hora }}</span><span>{{ a.texto }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="actividad__item">Aquí verás cada pago en cuanto llegue.</p>
+    {% endif %}
+  </section>
+</div>
+
+<div class="actions">
+  {% if cuenta.faltante > 0 %}
+  <button class="btn" type="button" disabled>Cerrar cuenta (faltan pagos)</button>
+  {% else %}
+  <form class="btn-form" method="post" action="/mesa/{{ mesa.id }}/cerrar">
+    <button class="btn btn--primario" type="submit">Cerrar cuenta</button>
+  </form>
+  {% endif %}
+</div>

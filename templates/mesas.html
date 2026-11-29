@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set titulo = "Mis mesas" %}
+
+{% block content %}
+<ul class="lista">
+  {% for m in mesas %}
+  <li>
+    <a class="mesa" href="{{ m.href }}">
+      <span class="mesa__nombre">Mesa {{ m.numero }}</span>
+      <span class="mesa__meta">
+        <span>{{ m.comensales }} {{ "comensal" if m.comensales == 1 else "comensales" }}</span>
+        {% if m.total %}<span class="monto">{{ m.total|mxn }}</span>{% else %}<span>cuenta pedida</span>{% endif %}
+      </span>
+      <span class="pill pill--{{ m.estado }}">{{ m.etiqueta }}</span>
+    </a>
+  </li>
+  {% else %}
+  <li class="vacio">Aún no hay mesas abiertas. Toca «Abrir mesa» para empezar.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
+{% block actions %}
+<div class="actions">
+  <form class="btn-form" method="post" action="/mesas">
+    <button class="btn btn--agregar" type="submit">+ Abrir mesa</button>
+  </form>
+</div>
+{% endblock %}

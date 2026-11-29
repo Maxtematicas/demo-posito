@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set titulo = "Cuenta saldada" %}
+{% set subtitulo = "Mesa " ~ mesa.numero %}
+
+{% block content %}
+<section class="sellado">
+  <span class="sellado__icono" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  </span>
+  <p class="sellado__texto">{{ cuenta.total|mxn }} cubiertos</p>
+</section>
+
+<ul class="lista">
+  {% for p in pagos %}
+  <li class="fila">
+    <span class="fila__nombre">{{ p.conceptos }}</span>
+    <span class="pill pill--{{ 'pagado' if p.metodo == 'codi' else 'efectivo' }}">
+      {{ "CoDi" if p.metodo == "codi" else "Efectivo" }} {{ p.importe|mxn }}
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
+{% block actions %}
+<div class="actions">
+  <a class="btn btn--primario" href="/mesas">Cerrar</a>
+</div>
+{% endblock %}

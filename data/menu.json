@@ -1,0 +1,8 @@
+[
+  { "id": "pizza",       "nombre": "Pizza",       "precio": 220 },
+  { "id": "hamburguesa", "nombre": "Hamburguesa", "precio": 160 },
+  { "id": "tacos",       "nombre": "Tacos",       "precio": 120 },
+  { "id": "papas",       "nombre": "Papas",       "precio": 60 },
+  { "id": "coca",        "nombre": "Coca",        "precio": 40 },
+  { "id": "agua",        "nombre": "Agua",        "precio": 35 }
+]
