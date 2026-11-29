@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set titulo = "Pago registrado" %}
+{% set subtitulo = "Mesa " + mesa.numero %}
+
+{% block aviso %}<p class="aviso" id="sin-conexion" role="status" hidden>Sin conexión. Reintentando…</p>{% endblock %}
+
+{% block main %}
+<div class="vivo" id="vivo" data-fragmento="/mesa/{{ mesa.id }}/gracias/fragmento?pago={{ pagoId }}">
+    {% include "_gracias_vivo.html" %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (() => {
+        const vivo = document.getElementById('vivo');
+        const aviso = document.getElementById('sin-conexion');
+        let ultimo = null, enCurso = false;
+        async function actualizar() {
+            if (document.hidden || enCurso) return;
+            enCurso = true;
+            try {
+                const r = await fetch(vivo.dataset.fragmento, { cache: 'no-store' });
+                if (!r.ok) throw new Error(r.status);
+                const html = await r.text();
+                aviso.hidden = true;
+                if (html !== ultimo) { vivo.innerHTML = html; ultimo = html; }
+            } catch (e) { aviso.hidden = false; }
+            finally { enCurso = false; }
+        }
+        setInterval(actualizar, 2000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizar(); });
+    })();
+</script>
+{% endblock %}

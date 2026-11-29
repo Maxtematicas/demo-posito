@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% set titulo = "Pagar mi parte" %}
-{% set subtitulo = "Mesa " ~ mesa.numero %}
+{% set subtitulo = "Mesa " + mesa.numero %}
+
+{% block aviso %}{% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}{% endblock %}
 
 {% block main %}
 <form class="form-flex form-pagar" id="pagar" method="post" action="/mesa/{{ mesa.id }}/pagar">
@@ -38,9 +40,9 @@
     </section>
     {% endfor %}
 
-    <section class="partes" data-parte="{{ (pendiente / partes)|round(2) }}">
+    <section class="partes" data-parte="{{ parte }}">
       <p>Lo que falta por pagar se divide entre {{ partes }}. Tu parte:</p>
-      <p class="partes__monto monto">{{ (pendiente / partes)|mxn }}</p>
+      <p class="partes__monto monto">{{ parte|mxn }}</p>
     </section>
   </div>
 

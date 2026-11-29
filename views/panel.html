@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set titulo = "Cuenta en curso" %}
-{% set subtitulo = "Mesa " ~ mesa.numero %}
+{% set subtitulo = "Mesa " + mesa.numero %}
 {% set volver = "/mesas" %}
 
 {% block aviso %}<p class="aviso" id="sin-conexion" role="status" hidden>Sin conexión. Reintentando…</p>{% endblock %}

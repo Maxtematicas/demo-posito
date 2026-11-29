@@ -1,0 +1,25 @@
+<div class="stack">
+    {% if pago %}
+    <section class="qr-tarjeta" role="status">
+        <p class="qr__pie">{{ pago.conceptos }} · {{ pago.importe|mxn }}</p>
+        <span class="pill pill--{{ pago.estado }}">{{ pago.etiqueta }}</span>
+        {% if pago.estado == "pendiente" %}
+        <p>Aprueba el cobro en la app de tu banco.</p>
+        {% elif pago.estado == "pagado" %}
+        <p>¡Pago recibido! Gracias.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+    <p class="total">
+        <span class="total__etq">Falta por cubrir en la mesa</span>
+        <span class="total__monto">{{ cuenta.faltante|mxn }}</span>
+    </p>
+</div>
+
+<div class="actions">
+    {% if quedan %}
+    <a class="btn btn--primario" href="/mesa/{{ mesa.id }}/pagar">Pagar otra parte</a>
+    {% else %}
+    <p class="vacio">Ya no quedan partes por pagar. Gracias.</p>
+    {% endif %}
+</div>

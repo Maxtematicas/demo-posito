@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% set titulo = "Cuenta de mesa " ~ mesa.numero %}
-{% set volver = "/mesa/" ~ mesa.id %}
+{% set titulo = "Cuenta de mesa " + mesa.numero %}
+{% set volver = "/mesa/" + mesa.id %}
 
 {% block content %}
 <section class="qr-tarjeta">
