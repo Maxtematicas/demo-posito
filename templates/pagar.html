@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% set titulo = "Pagar mi parte" %}
+{% set subtitulo = "Mesa " ~ mesa.numero %}
+
+{% block main %}
+<form class="form-flex form-pagar" id="pagar" method="post" action="/mesa/{{ mesa.id }}/pagar">
+  <div class="stack">
+    <div class="segmentado" role="radiogroup" aria-label="Cómo quieres dividir">
+      <input class="segmentado__input" type="radio" name="modo" id="modo-conceptos" value="conceptos" checked>
+      <label class="segmentado__op" for="modo-conceptos">Elegir conceptos</label>
+      <input class="segmentado__input" type="radio" name="modo" id="modo-partes" value="partes">
+      <label class="segmentado__op" for="modo-partes">Partes iguales (÷ {{ partes }})</label>
+    </div>
+
+    {% for c in mesa.comensales %}
+    {% set libres = c.conceptos|rejectattr("pagado")|list %}
+    <section class="ticket" aria-labelledby="comensal-{{ c.id }}">
+      <header class="ticket__cab ticket__cab--check">
+        <h2 id="comensal-{{ c.id }}">Comensal {{ loop.index }}</h2>
+        <label class="todo">Todo
+          <input class="check" type="checkbox" data-todo="{{ c.id }}" {% if not libres %}disabled{% endif %}>
+        </label>
+      </header>
+      <ul class="renglones">
+        {% for r in c.conceptos %}
+        <li>
+          <label class="renglon renglon--elegible{% if r.pagado %} is-pagado{% endif %}">
+            <input class="check" type="checkbox" name="conceptos" value="{{ r.id }}"
+                   data-precio="{{ r.importe }}" data-comensal="{{ c.id }}" {% if r.pagado %}disabled{% endif %}>
+            <span class="renglon__nombre">{{ r.nombre }}{% if r.cantidad > 1 %} ×{{ r.cantidad }}{% endif %}
+              {% if r.pagado %}<span class="nota">ya pagado</span>{% endif %}</span>
+            <span class="renglon__guia" aria-hidden="true"></span>
+            <span class="monto">{{ r.importe|mxn }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+
+    <section class="partes" data-parte="{{ (pendiente / partes)|round(2) }}">
+      <p>Lo que falta por pagar se divide entre {{ partes }}. Tu parte:</p>
+      <p class="partes__monto monto">{{ (pendiente / partes)|mxn }}</p>
+    </section>
+  </div>
+
+  <div class="actions actions--apilado">
+    <p class="subtotal">
+      <span class="subtotal__etq">Tu subtotal</span>
+      <output class="subtotal__monto" id="subtotal">{{ 0|mxn }}</output>
+    </p>
+    <div class="campo">
+      <label class="campo__etq" for="celular">Celular para CoDi</label>
+      <input class="campo__input" id="celular" name="celular" type="tel" inputmode="numeric"
+             autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10" placeholder="10 dígitos" required>
+    </div>
+    <div class="acciones-fila">
+      <button class="btn btn--primario" type="submit" name="metodo" value="codi" data-pagar>Pagar con CoDi</button>
+      <button class="btn btn--secundario" type="submit" name="metodo" value="efectivo" formnovalidate data-pagar>Pagar en efectivo</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (() => {
+    const f = document.getElementById('pagar');
+    const salida = document.getElementById('subtotal');
+    const celular = document.getElementById('celular');
+    const parte = Number(f.querySelector('.partes').dataset.parte);
+    const items = [...f.querySelectorAll('input[name="conceptos"]:not(:disabled)')];
+    const todos = [...f.querySelectorAll('[data-todo]:not(:disabled)')];
+    const botones = [...f.querySelectorAll('[data-pagar]')];
+    const enPartes = () => f.querySelector('#modo-partes').checked;
+    const mxn = (n) => new Intl.NumberFormat('es-MX', {
+      style: 'currency', currency: 'MXN', minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    }).format(n);
+
+    function calcular() {
+      const partes = enPartes();
+      const total = partes ? parte
+        : items.filter((i) => i.checked).reduce((s, i) => s + Number(i.dataset.precio), 0);
+      // En partes iguales no se mandan conceptos sueltos
+      items.forEach((i) => { i.disabled = partes; });
+      todos.forEach((t) => {
+        const grupo = items.filter((i) => i.dataset.comensal === t.dataset.todo);
+        const marcados = grupo.filter((i) => i.checked).length;
+        t.disabled = partes;
+        t.checked = grupo.length > 0 && marcados === grupo.length;
+        t.indeterminate = marcados > 0 && marcados < grupo.length;
+      });
+      salida.textContent = mxn(total);
+      botones.forEach((b) => { b.disabled = !(total > 0); });
+    }
+
+    f.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t.matches('[data-todo]')) {
+        items.filter((i) => i.dataset.comensal === t.dataset.todo).forEach((i) => { i.checked = t.checked; });
+      }
+      calcular();
+    });
+    celular.addEventListener('input', () => { celular.value = celular.value.replace(/\D/g, '').slice(0, 10); });
+    calcular();
+  })();
+</script>
+{% endblock %}

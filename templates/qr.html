@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set titulo = "Cuenta de mesa " ~ mesa.numero %}
+{% set volver = "/mesa/" ~ mesa.id %}
+
+{% block content %}
+<section class="qr-tarjeta">
+  <div class="qr">
+    {% if qr_src %}<img src="{{ qr_src }}" alt="Código QR para pagar la cuenta de la mesa {{ mesa.numero }}" width="256" height="256">{% else %}QR{% endif %}
+  </div>
+  <p class="qr__pie">Escanea para elegir qué pagas</p>
+</section>
+<p class="total">
+  <span class="total__etq">Total</span>
+  <span class="total__monto">{{ mesa.total|mxn }}</span>
+</p>
+{% endblock %}
+
+{% block actions %}
+<div class="actions">
+  <a class="btn btn--primario" href="/mesa/{{ mesa.id }}/panel">Ver estado de pagos</a>
+</div>
+{% endblock %}
