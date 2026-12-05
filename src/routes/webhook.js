@@ -31,7 +31,9 @@ router.post('/webhook', express.raw({ type: '*/*' }), (req, res) => {
         'webhook-signature': req.headers['webhook-signature'],
       });
     } catch (e) {
-      console.warn('Webhook rechazado: firma inválida');
+      console.warn('Webhook rechazado:', e.message);
+      console.warn('  secreto:', secret.slice(0, 6) + '… (largo ' + secret.length + ')');
+      console.warn('  timestamp del webhook:', req.headers['webhook-timestamp'], '| ahora:', Math.floor(Date.now() / 1000));
       return res.status(401).send('invalid signature');
     }
   } else {

@@ -6,9 +6,9 @@ curl -X POST https://api.pey.mx/codi/pn \
   -d '{
     "amount": 0.01,
     "phoneNumber": "8681530472",
-    "concept": "Prueba hackaton dia 2",
+    "concept": "Prueba hackaton dia 6",
     "numRef": "7654321"
   }' -i
 
-//Autorizar pago de prueba (falso)
+//Autorizar pago de prueba (falso, solo para pruebas)
 curl -X POST localhost:3000/dev/pago/1000001
