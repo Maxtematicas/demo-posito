@@ -34,10 +34,17 @@ router.get('/', (req, res) => IR(res, '/mesas'));
 
 router.get('/mesas', (req, res) => {
   const datos = Object.values(D.mesas).sort((a, b) => a.numero - b.numero).map((m) => ({
-    numero: m.numero, comensales: m.comensales.length, total: D.totalMesa(m),
+    numero: m.numero, comensales: m.comensales.length,
+    total: m.estado === 'por-cobrar' ? null : D.totalMesa(m),   // como el wireframe: "cuenta pedida"
     estado: m.estado, etiqueta: ETQ[m.estado], href: '/' + HREF[m.estado].replace('{id}', m.id),
   }));
-  res.render('mesas', { mesas: datos });
+  res.render('mesas', { mesas: datos, demo: process.env.DEMO_RESET === '1' });
+});
+
+router.post('/demo/reiniciar', (req, res) => {
+  if (process.env.DEMO_RESET !== '1') return res.status(404).end();
+  D.reiniciar();
+  IR(res, '/mesas');
 });
 
 router.post('/mesas', (req, res) => {

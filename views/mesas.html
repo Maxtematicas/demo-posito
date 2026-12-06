@@ -21,9 +21,15 @@
 {% endblock %}
 
 {% block actions %}
-<div class="actions">
+<div class="actions actions--apilado">
   <form class="btn-form" method="post" action="/mesas">
     <button class="btn btn--agregar" type="submit">+ Abrir mesa</button>
   </form>
+  {% if demo %}
+  <form class="btn-form" method="post" action="/demo/reiniciar"
+    onsubmit="return confirm('¿Restaurar las mesas de la demo? Se borran los pagos.')">
+    <button class="btn btn--secundario btn--chico" type="submit">Reiniciar demo</button>
+  </form>
+  {% endif %}
 </div>
 {% endblock %}
