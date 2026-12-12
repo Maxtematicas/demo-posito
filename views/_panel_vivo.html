@@ -9,13 +9,18 @@
       <span class="monto">{{ cuenta.total|mxn }}</span>
       {% endif %}
     </p>
-    <progress max="{{ cuenta.total }}" value="{{ cuenta.cubierto }}" aria-label="Avance de pagos"></progress>
+    {% set pct = ((cuenta.cubierto / cuenta.total) * 100) if cuenta.total else 0 %}
+    <div class="barra{% if cuenta.faltante <= 0 %} barra--completa{% endif %}" role="progressbar" aria-label="Avance de pagos"
+         aria-valuemin="0" aria-valuemax="{{ cuenta.total }}" aria-valuenow="{{ cuenta.cubierto }}"
+         style="--p: {{ (100 if pct > 100 else pct)|round(1) }}">
+      <span class="barra__valor"></span>
+    </div>
   </section>
 
   <ul class="lista">
     {% for p in pagos %}
     <li>
-      <article class="pago">
+      <article class="pago pago--{{ p.estado }}">
         <h2 class="pago__titulo" title="{{ p.conceptos }}">{{ p.conceptos }}</h2>
         <p class="pago__meta">
           <span class="monto">{{ p.importe|mxn }}</span>

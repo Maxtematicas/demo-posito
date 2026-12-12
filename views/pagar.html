@@ -92,7 +92,13 @@
         t.checked = grupo.length > 0 && marcados === grupo.length;
         t.indeterminate = marcados > 0 && marcados < grupo.length;
       });
-      salida.textContent = mxn(total);
+      const texto = mxn(total);
+      if (salida.textContent !== texto) {
+        salida.textContent = texto;
+        salida.classList.remove('bump');
+        void salida.offsetWidth; // reinicia la animación
+        salida.classList.add('bump');
+      }
       botones.forEach((b) => { b.disabled = !(total > 0); });
     }
 
