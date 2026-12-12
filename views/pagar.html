@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% set titulo = "Pagar mi parte" %}
 {% set subtitulo = "Mesa " + mesa.numero %}
+{% set rol = "cliente" %}
 
 {% block aviso %}{% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}{% endblock %}
 
@@ -18,7 +19,7 @@
     {% set libres = c.conceptos|rejectattr("pagado")|list %}
     <section class="ticket" aria-labelledby="comensal-{{ c.id }}">
       <header class="ticket__cab ticket__cab--check">
-        <h2 id="comensal-{{ c.id }}">Comensal {{ loop.index }}</h2>
+        <h2 id="comensal-{{ c.id }}"><span class="avatar" aria-hidden="true">{{ loop.index }}</span>Comensal {{ loop.index }}</h2>
         <label class="todo">Todo
           <input class="check" type="checkbox" data-todo="{{ c.id }}" {% if not libres %}disabled{% endif %}>
         </label>
@@ -41,7 +42,7 @@
     {% endfor %}
 
     <section class="partes" data-parte="{{ parte }}">
-      <p>Lo que falta por pagar se divide entre {{ partes }}. Tu parte:</p>
+      <p>Lo que falta por pagar se divide entre {{ partes }}. Tu parte es:</p>
       <p class="partes__monto monto">{{ parte|mxn }}</p>
     </section>
   </div>

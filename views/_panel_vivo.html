@@ -1,26 +1,30 @@
 <div class="stack">
+  {% set pct = ((cuenta.cubierto / cuenta.total) * 100) if cuenta.total else 0 %}
+  {% set pct = 100 if pct > 100 else pct %}
   <section class="progreso">
+    <div class="anillo{% if cuenta.faltante <= 0 %} anillo--completa{% endif %}" data-progreso style="--p: {{ pct|round(1) }}"
+         role="progressbar" aria-label="Avance de pagos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct|round }}">
+      <span class="anillo__pct">{{ pct|round }}%</span>
+    </div>
     <p class="progreso__texto" role="status">
       {% if cuenta.faltante > 0 %}
-      <span><span>Faltan</span> <strong class="progreso__faltan monto">{{ cuenta.faltante|mxn }}</strong></span>
+      <span>Faltan</span>
+      <strong class="progreso__faltan monto">{{ cuenta.faltante|mxn }}</strong>
       <span class="monto">de {{ cuenta.total|mxn }}</span>
       {% else %}
       <strong class="progreso__ok">Todo cubierto</strong>
       <span class="monto">{{ cuenta.total|mxn }}</span>
       {% endif %}
     </p>
-    {% set pct = ((cuenta.cubierto / cuenta.total) * 100) if cuenta.total else 0 %}
-    <div class="barra{% if cuenta.faltante <= 0 %} barra--completa{% endif %}" role="progressbar" aria-label="Avance de pagos"
-         aria-valuemin="0" aria-valuemax="{{ cuenta.total }}" aria-valuenow="{{ cuenta.cubierto }}"
-         style="--p: {{ (100 if pct > 100 else pct)|round(1) }}">
-      <span class="barra__valor"></span>
-    </div>
   </section>
 
   <ul class="lista">
     {% for p in pagos %}
     <li>
       <article class="pago pago--{{ p.estado }}">
+        <span class="pago__icono" aria-hidden="true">
+          {% if p.estado == "pagado" %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{% elif p.estado == "efectivo" %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>{% else %}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% endif %}
+        </span>
         <h2 class="pago__titulo" title="{{ p.conceptos }}">{{ p.conceptos }}</h2>
         <p class="pago__meta">
           <span class="monto">{{ p.importe|mxn }}</span>
