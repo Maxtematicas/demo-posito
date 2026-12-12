@@ -19,7 +19,6 @@ function aplicarPagoRecibido(numRef) {
   return true;
 }
 
-// CRÍTICO: express.raw (no express.json) para poder verificar la firma sobre el cuerpo original.
 router.post('/webhook', express.raw({ type: '*/*' }), (req, res) => {
   const raw = req.body.toString();
   const secret = process.env.PEY_WEBHOOK_SECRET;
@@ -46,7 +45,7 @@ router.post('/webhook', express.raw({ type: '*/*' }), (req, res) => {
   res.status(200).send('OK'); // 200 rápido para que Pey no reintente
 });
 
-// Solo con PEY_MOCK=1: simula que el comensal aprobó el cobro (para probar sin celular).
+// Solo con PEY_MOCK=1: simula que el comensal aprobó el cobro (para pruebas).
 router.post('/dev/pago/:numRef', (req, res) => {
   if (process.env.PEY_MOCK !== '1') return res.status(404).end();
   res.send(aplicarPagoRecibido(req.params.numRef) ? 'OK' : 'sin cambios');

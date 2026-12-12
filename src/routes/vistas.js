@@ -14,7 +14,6 @@ router.param('id', (req, res, next, id) => {
   next();
 });
 
-// ---------- adaptadores modelo -> vista ----------
 const mesaVista = (m) => ({
   id: m.id, numero: m.numero, total: D.totalMesa(m),
   comensales: m.comensales.map((c) => ({
@@ -115,7 +114,7 @@ router.post('/mesa/:id/pagar', async (req, res) => {
     id: D.nuevoId(), tipo, conceptoIds: ids, importe, metodo: metodo === 'codi' ? 'codi' : 'efectivo',
     estado: 'pendiente', numRef: null, transactionId: null, telefono: null
   };
-  D.conceptosDe(m).filter((r) => ids.includes(r.id)).forEach((r) => { r.pagoId = pago.id; }); // reserva
+  D.conceptosDe(m).filter((r) => ids.includes(r.id)).forEach((r) => { r.pagoId = pago.id; });
   m.pagos.push(pago);
 
   if (pago.metodo === 'efectivo') {
@@ -134,7 +133,7 @@ router.post('/mesa/:id/pagar', async (req, res) => {
     }
   }
   m.estado = 'pagando';
-  IR(res, `/mesa/${m.id}/gracias?pago=${pago.id}`);   // antes: /panel
+  IR(res, `/mesa/${m.id}/gracias?pago=${pago.id}`);
 });
 
 router.get('/mesa/:id/panel', (req, res) => res.render('panel', panelCtx(req.mesa)));

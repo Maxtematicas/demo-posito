@@ -1,4 +1,4 @@
-// Convierte el error de Pey (string u objeto) en texto legible.
+// Convierte el error de Pey (string u objeto) en texto entendible para el usuario.
 function textoDeError(data, status) {
   const e = data?.error ?? data;
   const msg = typeof e === 'string' ? e : (e?.message ?? data?.message);
@@ -16,7 +16,7 @@ function textoDeError(data, status) {
   return `No se pudo enviar el cobro (${tecnico || 'error ' + status}).`;
 }
 
-// Cliente mínimo de Pey. PEY_MOCK=1 simula el envío (útil para trabajar sin celular / sin ngrok).
+// Cliente mínimo de Pey. PEY_MOCK=1 simula el envío.
 async function crearPush({ amount, phoneNumber, numRef, concept }) {
   if (process.env.PEY_MOCK === '1') {
     console.log('[MOCK] push', numRef, amount);

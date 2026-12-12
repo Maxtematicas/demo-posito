@@ -2,9 +2,9 @@
 // una mesa tiene comensales con conceptos, y una lista de pagos (cada pago cubre varios conceptos o una parte igual).
 const menu = require('../data/menu.json');
 
-// Inicio aleatorio: al reiniciar Node no se repiten referencias de cobros anteriores (7 dígitos).
+// Numeros de referencia aleatorios de 7 digitos.
 let contadorNumRef = 1000000 + Math.floor(Math.random() * 8000000);
-function generarNumRef() {            // Pey: solo dígitos, máx. 7
+function generarNumRef() {
   contadorNumRef = contadorNumRef >= 9999999 ? 1000001 : contadorNumRef + 1;
   return String(contadorNumRef);
 }
@@ -19,7 +19,7 @@ function concepto(id, nombre, importe, extra = {}) {
   return { id, itemId: null, nombre, cantidad: 1, importe, pagoId: null, ...extra };
 }
 
-// Datos de la demo, igual que el wireframe (Mesa 3 = $310, Mesa 5 = $575, Mesa 7 con 4 comensales, Mesa 8 = $420).
+// Datos de la demo (Mesa 3 = $310, Mesa 5 = $575, Mesa 7 con 4 comensales, Mesa 8 = $420).
 function crearSemilla() {
   return {
     3: {
