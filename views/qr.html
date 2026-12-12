@@ -10,9 +10,14 @@
   <p class="qr__pie">Escanea para elegir qué pagas</p>
 </section>
 <p class="total">
-  <span class="total__etq">Total</span>
+  <span class="total__etq">Total de la mesa</span>
   <span class="total__monto">{{ mesa.total|mxn }}</span>
 </p>
+<ol class="pasos">
+  <li>Cada quien escanea el QR con su celular</li>
+  <li>Elige lo que va a pagar</li>
+  <li>Paga con CoDi o en efectivo</li>
+</ol>
 {% endblock %}
 
 {% block actions %}

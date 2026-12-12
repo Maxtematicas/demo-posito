@@ -2,11 +2,12 @@
 {% set titulo = "Mis mesas" %}
 
 {% block content %}
-<ul class="lista">
+<ul class="lista lista--mesas">
   {% for m in mesas %}
   <li>
-    <a class="mesa" href="{{ m.href }}">
-      <span class="mesa__nombre">Mesa {{ m.numero }}</span>
+    <a class="mesa mesa--{{ m.estado }}" href="{{ m.href }}">
+      <span class="mesa__etq">Mesa</span>
+      <span class="mesa__num">{{ m.numero }}</span>
       <span class="mesa__meta">
         <span>{{ m.comensales }} {{ "comensal" if m.comensales == 1 else "comensales" }}</span>
         {% if m.total %}<span class="monto">{{ m.total|mxn }}</span>{% else %}<span>cuenta pedida</span>{% endif %}
@@ -23,7 +24,7 @@
 {% block actions %}
 <div class="actions actions--apilado">
   <form class="btn-form" method="post" action="/mesas">
-    <button class="btn btn--agregar" type="submit">Abrir mesa</button>
+    <button class="btn btn--primario" type="submit">Abrir mesa</button>
   </form>
   {% if demo %}
   <form class="btn-form" method="post" action="/demo/reiniciar"

@@ -6,7 +6,7 @@
 {% for c in mesa.comensales %}
 <section class="ticket" aria-labelledby="comensal-{{ c.id }}">
   <header class="ticket__cab">
-    <h2 id="comensal-{{ c.id }}">Comensal {{ loop.index }}</h2>
+    <h2 id="comensal-{{ c.id }}"><span class="avatar" aria-hidden="true">{{ loop.index }}</span>Comensal {{ loop.index }}</h2>
     <span class="monto monto--grande">{{ c.subtotal|mxn }}</span>
   </header>
   <ul class="renglones">
@@ -53,8 +53,8 @@
     <span class="total__etq">Total</span>
     <span class="total__monto">{{ mesa.total|mxn }}</span>
   </p>
-  <a class="btn btn--primario" href="/mesa/{{ mesa.id }}/qr" {% if not mesa.total %}aria-disabled="true" {% endif
-    %}>Generar QR de la cuenta</a>
+  <a class="btn btn--primario" href="/mesa/{{ mesa.id }}/qr"
+     {% if not mesa.total %}aria-disabled="true"{% endif %}>Generar QR de la cuenta</a>
 </div>
 {% endblock %}
 
