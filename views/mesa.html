@@ -63,10 +63,17 @@
   (() => {
     const hoja = document.getElementById('hoja-menu');
     const campo = hoja.querySelector('[name="comensal_id"]');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    function cerrar() {
+      if (!hoja.open) return;
+      hoja.classList.add('is-cerrando');
+      setTimeout(() => { hoja.close(); hoja.classList.remove('is-cerrando'); }, quieto.matches ? 0 : 200);
+    }
     document.querySelectorAll('[data-agregar]').forEach((b) =>
       b.addEventListener('click', () => { campo.value = b.dataset.agregar; hoja.showModal(); }));
-    hoja.querySelector('[data-cerrar]').addEventListener('click', () => hoja.close());
-    hoja.addEventListener('click', (e) => { if (e.target === hoja) hoja.close(); });
+    hoja.querySelector('[data-cerrar]').addEventListener('click', cerrar);
+    hoja.addEventListener('click', (e) => { if (e.target === hoja) cerrar(); });
+    hoja.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
   })();
 </script>
 {% endblock %}
