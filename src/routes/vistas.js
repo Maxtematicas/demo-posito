@@ -130,7 +130,7 @@ router.post('/mesa/:id/pagar', async (req, res) => {
     } catch (e) { // libera la reserva
       m.pagos = m.pagos.filter((p) => p !== pago);
       D.conceptosDe(m).forEach((r) => { if (r.pagoId === pago.id) r.pagoId = null; });
-      return volver(`No se pudo enviar el cobro: ${e.message}`);
+      return volver(e.message);
     }
   }
   m.estado = 'pagando';

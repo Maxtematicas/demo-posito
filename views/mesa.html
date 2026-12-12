@@ -18,12 +18,12 @@
     </li>
     {% endfor %}
   </ul>
-  <button class="btn btn--agregar btn--chico" type="button" data-agregar="{{ c.id }}">+ Platillo o bebida</button>
+  <button class="btn btn--agregar btn--chico" type="button" data-agregar="{{ c.id }}">Platillo o bebida</button>
 </section>
 {% endfor %}
 
 <form class="btn-form" method="post" action="/mesa/{{ mesa.id }}/comensales">
-  <button class="btn btn--agregar" type="submit">+ Agregar comensal</button>
+  <button class="btn btn--agregar" type="submit">Agregar comensal</button>
 </form>
 
 <dialog class="hoja" id="hoja-menu" aria-labelledby="hoja-titulo">
@@ -53,8 +53,8 @@
     <span class="total__etq">Total</span>
     <span class="total__monto">{{ mesa.total|mxn }}</span>
   </p>
-  <a class="btn btn--primario" href="/mesa/{{ mesa.id }}/qr"
-     {% if not mesa.total %}aria-disabled="true"{% endif %}>Generar QR de la cuenta</a>
+  <a class="btn btn--primario" href="/mesa/{{ mesa.id }}/qr" {% if not mesa.total %}aria-disabled="true" {% endif
+    %}>Generar QR de la cuenta</a>
 </div>
 {% endblock %}
 
