@@ -24,8 +24,6 @@ Cuando un grupo sale a comer o tomar algo, el cierre de la cuenta suele converti
 
 ## Capturas de Pantalla
 
-> **Nota para tu repo:** Guarda tus capturas en una carpeta `docs/screenshots/` y reemplaza las rutas de abajo. Usar `width="220"` mantiene las pantallas de celular alineadas horizontalmente.
-
 <p align="center">
   <table>
     <tr>
