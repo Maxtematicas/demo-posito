@@ -6,7 +6,8 @@
   <meta name="theme-color" content="{{ '#E2EAFD' if rol == 'cliente' else '#F4F7FC' }}">
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no">
-  <title>{{ titulo|default("Split de cuenta") }}</title>
+  <title>{% if titulo %}{{ titulo }} · Pósito{% else %}Pósito{% endif %}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/posito-simbolo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
@@ -25,9 +26,9 @@
       <h1 class="top__titulo">{{ titulo }}</h1>
       {% if subtitulo %}<p class="top__subtitulo">{{ subtitulo }}</p>{% endif %}
     </div>
-    <div class="top__marca" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 30 30"><path d="M14 4a11 11 0 0 0 0 22z" fill="#1F4FD8"/><path d="M17 4a11 11 0 0 1 0 22z" fill="#FFB020"/></svg>
-      <span>Split</span>
+    <div class="top__marca">
+      <img class="marca__completa" src="/static/posito-logo.svg" alt="Pósito" width="86" height="32">
+      <img class="marca__simbolo" src="/static/posito-simbolo.svg" alt="Pósito" width="32" height="32">
     </div>
   </header>
   {% block aviso %}{% endblock %}

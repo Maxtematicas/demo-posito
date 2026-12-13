@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Split de cuenta con CoDi · solo celulares
+   Pósito · split de cuenta con CoDi · solo celulares
    Una app para dos personas en la misma mesa:
    · el mesero: ve de un vistazo qué mesa pide qué y quién ya pagó
    · el comensal (encabezado azul claro): elige su parte y paga sin pedir permiso
@@ -128,9 +128,10 @@ body[data-rol="cliente"] .top {
   font-weight: 700;
 }
 body[data-rol="cliente"] .top__subtitulo { background: var(--papel); color: var(--acento-texto); }
-.top__marca { flex: none; display: flex; align-items: center; gap: 7px; font-weight: 700; letter-spacing: -0.01em; color: var(--primario); }
-.top__marca svg { transition: transform 0.4s var(--ease-rebote); }
-.is-entering .top__marca svg { animation: separar 0.8s var(--ease-rebote) 0.2s both; }
+.top__marca { flex: none; display: flex; align-items: center; }
+.top__marca img { height: 32px; width: auto; }
+.marca__simbolo { display: none; }
+.is-entering .top__marca img { animation: pop 0.6s var(--ease-rebote) 0.2s both; }
 
 .aviso {
   display: flex;
@@ -813,7 +814,6 @@ body[data-rol="cliente"] .top__subtitulo { background: var(--papel); color: var(
 @keyframes llenar-anillo { from { --p: 0; } }
 @keyframes sellar { from { transform: scale(0.4) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes anillo { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.1); opacity: 0; } }
-@keyframes separar { 0% { transform: rotate(-90deg) scale(0.6); } 100% { transform: none; } }
 @keyframes hoja-sube { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes hoja-baja { from { transform: none; } to { transform: translateY(100%); } }
 @keyframes confeti {
@@ -825,7 +825,8 @@ body[data-rol="cliente"] .top__subtitulo { background: var(--papel); color: var(
 @media (max-width: 360px) {
   :root { --gutter: 12px; }
   .top__titulo { font-size: 1.625rem; }
-  .top__marca span { display: none; }
+  .marca__completa { display: none; }
+  .marca__simbolo { display: block; }
   .btn { padding: 0 10px; font-size: 1rem; }
   .total__monto, .subtotal__monto { font-size: 1.625rem; }
   .partes__monto { font-size: 2.25rem; }

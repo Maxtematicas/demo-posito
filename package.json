@@ -1,7 +1,7 @@
 {
   "name": "demo-division-de-cuentas",
   "version": "1.0.0",
-  "description": "Split de cuenta con CoDi (Pey)",
+  "description": "Pósito: split de cuenta con CoDi (Pey)",
   "main": "server.js",
   "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
   "type": "commonjs",
