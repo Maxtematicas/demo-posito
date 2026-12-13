@@ -1,0 +1,54 @@
+/* Marca Pósito y animación de la moneda */
+.marca { --u: 0.1916px; flex: none; display: flex; align-items: center; }
+.moneda--header { width: calc(216 * var(--u)); height: calc(176 * var(--u)); }
+/* La palabra «pósito» se recorta de posito-logo.svg (688 x 256), a la derecha del símbolo */
+.marca__palabra {
+  display: block; flex: none;
+  width: calc(452 * var(--u)); height: calc(176 * var(--u));
+  background: url("/static/posito-logo.svg") no-repeat;
+  background-size: calc(688 * var(--u)) calc(256 * var(--u));
+  background-position: calc(-236 * var(--u)) calc(-44 * var(--u));
+}
+@media (max-width: 399px) { .marca__palabra { display: none; } }
+
+/* Símbolo: piezas separadas para animarlas */
+.moneda { display: block; flex: none; overflow: hidden; }
+.moneda__moneda { fill: var(--acento); transform-box: fill-box; transform-origin: center; }
+.moneda__tazon  { fill: var(--primario); transform-box: fill-box; transform-origin: 50% 0; }
+.moneda--grande { --u: 0.45px; width: calc(216 * var(--u)); height: calc(176 * var(--u)); }
+.moneda--sello  { --u: 0.3px;  width: calc(216 * var(--u)); height: calc(176 * var(--u)); }
+
+.marca-anim .marca .moneda__moneda,
+.moneda--exito .moneda__moneda { animation: moneda-cae 1.15s linear var(--retardo, 0.25s) both; }
+.marca-anim .marca .moneda__tazon,
+.moneda--exito .moneda__tazon { animation: tazon-recibe 1.15s linear var(--retardo, 0.25s) both; }
+
+@keyframes moneda-cae {
+  0%   { transform: translateY(-100px); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.45); }
+  50%  { transform: translateY(22px);   animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  72%  { transform: translateY(-5px);   animation-timing-function: ease-in-out; }
+  88%  { transform: translateY(2px);    animation-timing-function: ease-out; }
+  100% { transform: none; }
+}
+@keyframes tazon-recibe {
+  0%, 48% { transform: none; animation-timing-function: ease-out; }
+  58%     { transform: scale(1.035, 0.9); animation-timing-function: ease-in-out; }
+  78%     { transform: scale(0.99, 1.035); animation-timing-function: ease-out; }
+  100%    { transform: none; }
+}
+
+/* Pago recibido (comensal) */
+.estado-icono--ok { width: auto; height: auto; border-radius: 0; background: none; animation: none; }
+.estado-icono--ok .moneda { --retardo: 0.1s; }
+
+/* Cuenta saldada: insignia blanca y confeti que espera a la moneda */
+.sellado__icono { width: 96px; height: 96px; background: #fff; }
+.sellado__icono svg { stroke: none; }
+.sellado__icono::after { border-color: #fff; animation-delay: 1.25s; }
+.sellado__icono .moneda { --retardo: 0.7s; }
+.sellado__texto { animation-delay: 0.8s; }
+.confeti i { animation-delay: calc(var(--d, 0.5s) + 0.6s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .moneda__moneda, .moneda__tazon { animation: none !important; }
+}

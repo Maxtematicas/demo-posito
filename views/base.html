@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es-MX">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,33 +13,43 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/marca.css">
+  <script>
+    /* La moneda cae al tazón solo en la primera pantalla de cada sesión */
+    try { if (!sessionStorage.getItem('marca-vista')) { document.documentElement.classList.add('marca-anim'); sessionStorage.setItem('marca-vista', '1'); } } catch (e) { }
+  </script>
   <script src="/static/app.js"></script>
 </head>
+
 <body data-rol="{{ rol|default('mesero') }}">
-<div class="screen">
-  <header class="top">
-    {% if volver %}
-    <a class="top__volver" href="{{ volver }}" aria-label="Volver">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </a>
-    {% endif %}
-    <div class="top__texto">
-      <h1 class="top__titulo">{{ titulo }}</h1>
-      {% if subtitulo %}<p class="top__subtitulo">{{ subtitulo }}</p>{% endif %}
-    </div>
-    <div class="top__marca">
-      <img class="marca__completa" src="/static/posito-logo.svg" alt="Pósito" width="86" height="32">
-      <img class="marca__simbolo" src="/static/posito-simbolo.svg" alt="Pósito" width="32" height="32">
-    </div>
-  </header>
-  {% block aviso %}{% endblock %}
-  <main class="content">
-    {% block main %}
-    <div class="stack">{% block content %}{% endblock %}</div>
-    {% block actions %}{% endblock %}
-    {% endblock %}
-  </main>
-</div>
-{% block scripts %}{% endblock %}
+  <div class="screen">
+    <header class="top">
+      {% if volver %}
+      <a class="top__volver" href="{{ volver }}" aria-label="Volver">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      </a>
+      {% endif %}
+      <div class="top__texto">
+        <h1 class="top__titulo">{{ titulo }}</h1>
+        {% if subtitulo %}<p class="top__subtitulo">{{ subtitulo }}</p>{% endif %}
+      </div>
+      <div class="marca" role="img" aria-label="Pósito">
+        {% set clase_moneda = "moneda--header" %}{% include "_moneda.html" %}
+        <span class="marca__palabra" aria-hidden="true"></span>
+      </div>
+    </header>
+    {% block aviso %}{% endblock %}
+    <main class="content">
+      {% block main %}
+      <div class="stack">{% block content %}{% endblock %}</div>
+      {% block actions %}{% endblock %}
+      {% endblock %}
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
 </body>
+
 </html>

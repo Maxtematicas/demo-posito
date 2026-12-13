@@ -5,8 +5,8 @@
 {% block content %}
 <section class="sellado">
   <span class="confeti" aria-hidden="true"><i style="--x:-120px;--y:150px;--r:280deg;--d:0.55s"></i><i style="--x:-80px;--y:190px;--r:-200deg;--d:0.6s"></i><i style="--x:-40px;--y:130px;--r:160deg;--d:0.5s"></i><i style="--x:0px;--y:200px;--r:-300deg;--d:0.65s"></i><i style="--x:45px;--y:140px;--r:220deg;--d:0.55s"></i><i style="--x:85px;--y:185px;--r:-160deg;--d:0.6s"></i><i style="--x:125px;--y:155px;--r:300deg;--d:0.5s"></i><i style="--x:-100px;--y:110px;--r:-120deg;--d:0.7s"></i><i style="--x:100px;--y:120px;--r:140deg;--d:0.7s"></i><i style="--x:-20px;--y:220px;--r:-240deg;--d:0.75s"></i><i style="--x:20px;--y:95px;--r:200deg;--d:0.8s"></i><i style="--x:-140px;--y:200px;--r:100deg;--d:0.7s"></i></span>
-  <span class="sellado__icono" aria-hidden="true">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F1B33" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+ <span class="sellado__icono" aria-hidden="true">
+    {% set clase_moneda = "moneda--sello moneda--exito" %}{% include "_moneda.html" %}
   </span>
   <p class="sellado__texto">{{ cuenta.total|mxn }} cubiertos</p>
 </section>
