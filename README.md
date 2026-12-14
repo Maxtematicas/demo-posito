@@ -5,6 +5,12 @@
 <h3 align="center">Divide y paga la cuenta desde tu celular en segundos, sin bajar apps.</h3>
 
 <p align="center">
+  <a href="https://tu-landing-aqui.com" target="_blank">
+    <img src="https://img.shields.io/badge/🌐_Landing_Page-Próximamente-0F172A?style=for-the-badge" alt="Landing Page" />
+  </a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Mobile--First-Web%20App-111827?style=flat-square" alt="Mobile-First" />
   <img src="https://img.shields.io/badge/Pagos-API%20de%20Pey%20%2F%20CoDi-2563EB?style=flat-square" alt="API de Pey" />
