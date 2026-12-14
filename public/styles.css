@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pósito · split de cuenta con CoDi · solo celulares
+   Split de cuenta con CoDi · solo celulares
    Una app para dos personas en la misma mesa:
    · el mesero: ve de un vistazo qué mesa pide qué y quién ya pagó
    · el comensal (encabezado azul claro): elige su parte y paga sin pedir permiso
@@ -128,10 +128,9 @@ body[data-rol="cliente"] .top {
   font-weight: 700;
 }
 body[data-rol="cliente"] .top__subtitulo { background: var(--papel); color: var(--acento-texto); }
-.top__marca { flex: none; display: flex; align-items: center; }
-.top__marca img { height: 32px; width: auto; }
-.marca__simbolo { display: none; }
-.is-entering .top__marca img { animation: pop 0.6s var(--ease-rebote) 0.2s both; }
+.top__marca { flex: none; display: flex; align-items: center; gap: 7px; font-weight: 700; letter-spacing: -0.01em; color: var(--primario); }
+.top__marca svg { transition: transform 0.4s var(--ease-rebote); }
+.is-entering .top__marca svg { animation: separar 0.8s var(--ease-rebote) 0.2s both; }
 
 .aviso {
   display: flex;
@@ -814,6 +813,7 @@ body[data-rol="cliente"] .top__subtitulo { background: var(--papel); color: var(
 @keyframes llenar-anillo { from { --p: 0; } }
 @keyframes sellar { from { transform: scale(0.4) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes anillo { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes separar { 0% { transform: rotate(-90deg) scale(0.6); } 100% { transform: none; } }
 @keyframes hoja-sube { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes hoja-baja { from { transform: none; } to { transform: translateY(100%); } }
 @keyframes confeti {
@@ -825,8 +825,7 @@ body[data-rol="cliente"] .top__subtitulo { background: var(--papel); color: var(
 @media (max-width: 360px) {
   :root { --gutter: 12px; }
   .top__titulo { font-size: 1.625rem; }
-  .marca__completa { display: none; }
-  .marca__simbolo { display: block; }
+  .top__marca span { display: none; }
   .btn { padding: 0 10px; font-size: 1rem; }
   .total__monto, .subtotal__monto { font-size: 1.625rem; }
   .partes__monto { font-size: 2.25rem; }
@@ -842,3 +841,17 @@ body[data-rol="cliente"] .top__subtitulo { background: var(--papel); color: var(
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confeti { display: none; }
 }
+
+/* ---------- Mesas: selector de mesa y filtro de saldadas ---------- */
+.btn--filtro { flex: none; align-self: flex-start; min-height: 44px; padding: 0 16px; }
+.lista--mesas.sin-saldadas > li:has(.mesa--saldada) { display: none; }
+.hoja__grid { overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; padding: 6px 16px calc(20px + var(--safe-b)); }
+.chip-mesa {
+  min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  border: 0; border-radius: var(--radio); background: var(--primario-claro); color: var(--primario);
+  font-size: 1.75rem; font-weight: 900; cursor: pointer;
+  transition: transform 0.14s var(--ease-salida), background-color 0.15s;
+}
+.chip-mesa small { font-size: 0.75rem; font-weight: 700; }
+.chip-mesa:not(:disabled):active { transform: scale(0.94); background: var(--primario); color: #fff; }
+.chip-mesa:disabled { background: var(--tenue); color: var(--tinta-2); cursor: not-allowed; }

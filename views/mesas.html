@@ -1,8 +1,14 @@
 {% extends "base.html" %}
 {% set titulo = "Mis mesas" %}
 
+{% block aviso %}{% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}{% endblock %}
+
 {% block content %}
-<ul class="lista lista--mesas">
+{% if saldadas %}
+<button class="btn btn--secundario btn--chico btn--filtro" type="button" id="filtro-saldadas" aria-pressed="false"
+  data-total="{{ saldadas }}">Ocultar saldadas ({{ saldadas }})</button>
+{% endif %}
+<ul class="lista lista--mesas" id="lista-mesas">
   {% for m in mesas %}
   <li>
     <a class="mesa mesa--{{ m.estado }}" href="{{ m.href }}">
@@ -23,9 +29,7 @@
 
 {% block actions %}
 <div class="actions actions--apilado">
-  <form class="btn-form" method="post" action="/mesas">
-    <button class="btn btn--primario" type="submit">Abrir mesa</button>
-  </form>
+  <button class="btn btn--primario" type="button" id="abrir-mesa">Abrir mesa</button>
   {% if demo %}
   <form class="btn-form" method="post" action="/demo/reiniciar"
     onsubmit="return confirm('¿Restaurar las mesas de la demo? Se borran los pagos.')">
@@ -33,4 +37,53 @@
   </form>
   {% endif %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+<dialog class="hoja" id="hoja-mesa" aria-labelledby="hoja-mesa-titulo">
+  <form class="hoja__form" method="post" action="/mesas">
+    <div class="hoja__cab">
+      <h2 id="hoja-mesa-titulo">¿Qué mesa abrimos?</h2>
+      <button class="btn btn--secundario btn--chico hoja__cerrar" type="button" data-cerrar>Cerrar</button>
+    </div>
+    <div class="hoja__grid">
+      {% for s in slots %}
+      <button class="chip-mesa" type="submit" name="numero" value="{{ s.n }}" {% if not s.libre %}disabled{% endif %}>
+        <span>{{ s.n }}</span>{% if not s.libre %}<small>En uso</small>{% endif %}
+      </button>
+      {% endfor %}
+    </div>
+  </form>
+</dialog>
+<script>
+  (() => {
+    const hoja = document.getElementById('hoja-mesa');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    function cerrar() {
+      if (!hoja.open) return;
+      hoja.classList.add('is-cerrando');
+      setTimeout(() => { hoja.close(); hoja.classList.remove('is-cerrando'); }, quieto.matches ? 0 : 200);
+    }
+    document.getElementById('abrir-mesa').addEventListener('click', () => hoja.showModal());
+    hoja.querySelector('[data-cerrar]').addEventListener('click', cerrar);
+    hoja.addEventListener('click', (e) => { if (e.target === hoja) cerrar(); });
+    hoja.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+
+    // Ocultar / mostrar mesas saldadas (se recuerda en la sesión)
+    const btn = document.getElementById('filtro-saldadas');
+    const lista = document.getElementById('lista-mesas');
+    if (btn) {
+      const n = btn.dataset.total;
+      const aplicar = (ocultas) => {
+        lista.classList.toggle('sin-saldadas', ocultas);
+        btn.setAttribute('aria-pressed', ocultas);
+        btn.textContent = ocultas ? `Mostrar saldadas (${n})` : `Ocultar saldadas (${n})`;
+        try { sessionStorage.setItem('ocultar-saldadas', ocultas ? '1' : '0'); } catch { }
+      };
+      let inicial = false; try { inicial = sessionStorage.getItem('ocultar-saldadas') === '1'; } catch { }
+      aplicar(inicial);
+      btn.addEventListener('click', () => aplicar(!lista.classList.contains('sin-saldadas')));
+    }
+  })();
+</script>
 {% endblock %}

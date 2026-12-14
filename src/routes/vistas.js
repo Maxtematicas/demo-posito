@@ -37,7 +37,15 @@ router.get('/mesas', (req, res) => {
     total: m.estado === 'por-cobrar' ? null : D.totalMesa(m),   // como el wireframe: "cuenta pedida"
     estado: m.estado, etiqueta: ETQ[m.estado], href: '/' + HREF[m.estado].replace('{id}', m.id),
   }));
-  res.render('mesas', { mesas: datos, demo: process.env.DEMO_RESET === '1' });
+  // Casillas 1..MAX_MESAS: libre = no existe o ya está saldada (se puede reabrir)
+  const slots = Array.from({ length: D.MAX_MESAS }, (_, i) => {
+    const n = i + 1, m = D.mesas[n];
+    return { n, libre: !m || m.estado === 'saldada' };
+  });
+  res.render('mesas', {
+    mesas: datos, slots, error: req.query.error, demo: process.env.DEMO_RESET === '1',
+    saldadas: datos.filter((x) => x.estado === 'saldada').length,
+  });
 });
 
 router.post('/demo/reiniciar', (req, res) => {
@@ -47,8 +55,14 @@ router.post('/demo/reiniciar', (req, res) => {
 });
 
 router.post('/mesas', (req, res) => {
-  const numero = D.siguienteNumeroMesa();
-  D.mesas[numero] = {
+  const numero = Number(req.body?.numero);
+  const volver = (msg) => IR(res, `/mesas?error=${encodeURIComponent(msg)}`);
+  if (!Number.isInteger(numero) || numero < 1 || numero > D.MAX_MESAS)
+    return volver(`Elige una mesa del 1 al ${D.MAX_MESAS}.`);
+  const actual = D.mesas[numero];
+  if (actual && actual.estado !== 'saldada')
+    return volver(`La mesa ${numero} sigue en uso. Ciérrala antes de abrirla de nuevo.`);
+  D.mesas[numero] = { // si estaba saldada, se reemplaza por una cuenta nueva
     id: numero, numero, estado: 'abierta', actividad: [], pagos: [],
     comensales: [{ id: D.nuevoId(), conceptos: [] }]
   };

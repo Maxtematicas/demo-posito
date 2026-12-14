@@ -57,13 +57,12 @@ function crearSemilla() {
 
 const mesas = crearSemilla();
 
-let sigNumeroMesa = 9;
+const MAX_MESAS = 10; // mesas del restaurante ficticio
 
 // Restaura las mesas de la demo (mantiene la misma referencia de objeto que usan las rutas).
 function reiniciar() {
   for (const k of Object.keys(mesas)) delete mesas[k];
   Object.assign(mesas, crearSemilla());
-  sigNumeroMesa = 9;
 }
 
 // ---------- helpers ----------
@@ -103,6 +102,6 @@ const buscarPorNumRef = (numRef) => {
 };
 
 module.exports = {
-  menu, mesas, reiniciar, nuevoId, generarNumRef, conceptosDe, totalMesa, subtotal, redondear,
-  cuentaDe, pagoVista, etiquetaConceptos, registrar, buscarPorNumRef, siguienteNumeroMesa: () => sigNumeroMesa++
+  menu, mesas, MAX_MESAS, reiniciar, nuevoId, generarNumRef, conceptosDe, totalMesa, subtotal, redondear,
+  cuentaDe, pagoVista, etiquetaConceptos, registrar, buscarPorNumRef
 };
